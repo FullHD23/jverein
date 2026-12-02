@@ -17,10 +17,12 @@
 package de.jost_net.JVerein.gui.view;
 
 import de.jost_net.JVerein.gui.control.JahresvergleichControl;
+import de.jost_net.JVerein.gui.parts.HelpButton;
 import de.willuhn.jameica.gui.AbstractView;
 import de.willuhn.jameica.gui.GUI;
 import de.willuhn.jameica.gui.parts.ButtonArea;
 import de.willuhn.jameica.gui.util.LabelGroup;
+import de.willuhn.jameica.gui.util.SimpleContainer;
 
 /** Oberfläche zum Erstellen des Jahresvergleichs. */
 public class JahresvergleichView extends AbstractView
@@ -32,9 +34,25 @@ public class JahresvergleichView extends AbstractView
     JahresvergleichControl control = new JahresvergleichControl(this);
 
     LabelGroup zeitraum = new LabelGroup(getParent(), "Bericht konfigurieren");
-    control.paintZeitraeume(zeitraum.getComposite());
+    SimpleContainer eingaben = new SimpleContainer(zeitraum.getComposite(),
+        true, 2);
+    eingaben.addLabelPair("Geschäftsjahr", control.getAktuellesJahrInput());
+    eingaben.addLabelPair("Vergleichsjahr", control.getVorjahrInput());
+    eingaben.addLabelPair("Zeitraum", control.getZeitraumAktuellInput());
+    eingaben.addLabelPair("Vergleichszeitraum",
+        control.getZeitraumVorjahrInput());
+    eingaben.addLabelPair("1. Gesamtübersicht",
+        control.getGesamtUebersichtInput());
+    eingaben.addLabelPair("2. Buchungsartenvergleich",
+        control.getBuchungsartenvergleichInput());
+    eingaben.addLabelPair("3. Projektvergleich",
+        control.getProjektvergleichInput());
+
+    LabelGroup vorschau = new LabelGroup(getParent(), "Jahresvergleich");
+    control.getVergleichTablePart().paint(vorschau.getComposite());
 
     ButtonArea buttons = new ButtonArea();
+    buttons.addButton(new HelpButton(DokumentationUtil.JAHRESABSCHLUSS));
     buttons.addButton(control.getPDFButton());
     buttons.paint(getParent());
   }
